@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# Contador (React + TypeScript + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación mínima de contador: permite sumar, restar y reiniciar el valor a `0` mediante tres botones en la interfaz.
 
-Currently, two official plugins are available:
+**Características**
+- Incrementa el contador en 1.
+- Decrementa el contador en 1.
+- Reinicia el contador a `0`.
+- Construido con `React`, `TypeScript` y `Vite`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Requisitos**
+- Node.js 18 o superior.
+- npm (o pnpm/yarn si lo prefieres).
 
-## React Compiler
-
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Instalación**
+Ejecuta la instalación de dependencias:
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Desarrollo**
+Levanta el servidor de desarrollo:
+```bash
+npm run dev
 ```
+- Abre la URL que indique la consola.
+
+**Uso**
+- Verás el valor actual del contador en pantalla.
+- Usa los botones:
+  - “Sumar” para aumentar en 1.
+  - “Restar” para disminuir en 1.
+  - “Reiniciar” para volver a `0`.
+
+**Estructura del proyecto**
+- `index.html`: plantilla base.
+- `src/main.tsx`: punto de entrada de React.
+- `src/App.tsx`: componente principal del contador y UI.
+- `src/App.css` / `src/index.css`: estilos.
+- `vite.config.ts`: configuración de Vite.
+- `eslint.config.js`: configuración de ESLint.
+- `tsconfig*.json`: configuración de TypeScript.
+
+**Notas**
+- Este proyecto está pensado como ejercicio/ejemplo sencillo.
